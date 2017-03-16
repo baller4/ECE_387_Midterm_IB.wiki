@@ -33,6 +33,7 @@ I separated my project into three stages.
 
 In stage one, I created a simple circuit using the RF transmitter and receiver, two Arduinos, and an LED.
 
+
 how did I integrate the digiPot and speaker? then the digitPot circuit and the RF?
 
 ## References
