@@ -1,5 +1,7 @@
----# ECE 387 Midterm Wiki
+# ECE 387: Midterm Project Wiki
+
 ![](http://i01.i.aliimg.com/wsphoto/v0/1060587587/-font-b-RF-b-font-Wireless-Transmitter-and-font-b-Receiver-b-font-Link-Kit.jpg)
+
 By Ian Baker
 
 ## Introduction
