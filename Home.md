@@ -35,7 +35,15 @@ In stage one, I created a simple circuit using the RF transmitter and receiver, 
 
 `#include <VirtualWire.h> //for RF communication`
 
+`  //RF Reciever setup, from virtualwire library
 
+  vw_set_ptt_inverted(true);
+
+  vw_setup(2000);
+
+  vw_set_rx_pin(recPin);
+
+  vw_rx_start();`
 
 how did I integrate the digiPot and speaker? then the digitPot circuit and the RF?
 
