@@ -16,7 +16,7 @@ The other chip I discovered I would need was a Digital Potentiometer, which is a
 
 * 2 x 4.7k Ohm Resistors
 * 1 x 220 Ohm Resistor
-* 2 x Push buttons
+* 2 x Push Buttons
 * 1 x 433 MHz RF Transmitter
 * 1 x 433 MHz RF Receiver
 * 1 x LED
@@ -60,8 +60,40 @@ The function I chose to use from the VirtualWire library `vw_get_message(message
 
 
 ##### 2.
-The next step towards building my project was to create a circuit that tested the Digital Potentiometer. 
-how did I integrate the digiPot and speaker? then the digitPot circuit and the RF?
+The next step towards building my project was to create a circuit that tested the digital potentiometer. Page 12 of the AD8403's data sheet displays an image of the chip specifying each pin. To properly wire the chip all analog grounds need to be connected to the digital ground, the digital ground must be connected to a ground, Vdd to 5V, the clock to pin 13 on the Arduino, the SDI (Serial Data In) pin to pin 11 of the Arduino, and the CS (Chip Select) pin to a digital pin on the Arduino. Then, for this chip there were four separate channel or four variable resistors in other words. To use one of the channels connect the B port to ground, the A port to 5V, and the W or wiper port is the outputted resistance. For my test circuit I placed a 220 Ohm resistor and an LED in series with the W port. The digital potentiometer I used could be interfaced with the SPI library `#include <SPI.h>`.
+
+`  pinMode(potPin, OUTPUT);`
+
+`  SPI.begin(); //begin transmitting data to the digital potentiometer`
+
+To send data to the digital potentiometer in void loop()...
+
+`/* digitalPotWrite: sets the CS pin of the digital potentiometer high to send in data`
+
+` * the first value sent is a two bit address that specifies which channel of the DP to talk with,`
+
+` * and the following value is the "position" of the wiper that variates the resistence between`
+
+` * ports A and B of the specified channel`
+
+` * Borrowed from: https://www.arduino.cc/en/Tutorial/DigitalPotControl`
+
+` */`
+
+`void digitalPotWrite(int address, int value) {`
+
+`  digitalWrite(potPin, LOW);`
+
+`  SPI.transfer(address);`
+
+`  SPI.transfer(value);`
+
+`  digitalWrite(potPin, HIGH);`
+
+`}`
+
+##### 3.
+In the final steps of building the project there were changes made to each of the circuits from stages one and two. In the transmitter circuit two push buttons were added; one was to increase the volume of the speaker and another to decrease it. The LED in the receiver/digital potentiometer circuit was replaced with a speaker, and a digital pin for the speaker was connected to port A of the digital potentiometer instead of 5V.
 
 ## [Finished Product](https://drive.google.com/open?id=0B2oOLvbjrUlyZjlFTFZBcEFXVEdhb1dRbWRyaTN5QTZCdXFR)
 
