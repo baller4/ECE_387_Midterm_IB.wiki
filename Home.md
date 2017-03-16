@@ -31,19 +31,17 @@ I separated my project into three stages.
 2. Digital Potentiometer
 3. Integration of circuits from Stages 1 and 2.
 
-In stage one, I created a simple circuit using the RF transmitter and receiver, two Arduinos, and an LED. To use the VirtualWire library you must download the library and follow [instructions](http://www.airspayce.com/mikem/arduino/VirtualWire.pdf). Then include the library like in the code below.
+In stage one, I created a simple circuit using the RF transmitter and receiver, two Arduinos, and an LED. To use the VirtualWire library you must download the library and follow [instructions](http://www.airspayce.com/mikem/arduino/VirtualWire.pdf). Then include the library `#include <VirtualWire.h> //for RF communication`.
 
-`#include <VirtualWire.h> //for RF communication`
+`  //RF Reciever setup, from virtualwire library`
 
-`  //RF Reciever setup, from virtualwire library
+`  vw_set_ptt_inverted(true);`
 
-  vw_set_ptt_inverted(true);
+`  vw_setup(2000);`
 
-  vw_setup(2000);
+`  vw_set_rx_pin(recPin); //const in recPin = 7;`
 
-  vw_set_rx_pin(recPin);
-
-  vw_rx_start();`
+`  vw_rx_start();`
 
 how did I integrate the digiPot and speaker? then the digitPot circuit and the RF?
 
