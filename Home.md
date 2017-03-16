@@ -31,19 +31,41 @@ I separated my project into three stages.
 2. Digital Potentiometer
 3. Integration of circuits from Stages 1 and 2.
 
+##### 1.
 In stage one, I created a simple circuit using the RF transmitter and receiver, two Arduinos, and an LED. To use the VirtualWire library you must download the library and follow [instructions](http://www.airspayce.com/mikem/arduino/VirtualWire.pdf). Then at the beginning of the code for both the transmitting Arduino and receiving Arduino, include the library `#include <VirtualWire.h> //for RF communication`.
 
-`  //RF Reciever setup, from virtualwire library`
+Pictured at the top of the page, is one RF transmitter (left) and one RF receiver (right). To set up the transmitter a wire from the pin labeled "DATA" must be connected to a digital pin on the Arduino, then the pin labeled "GND" is connected to ground and "VCC" gets connected to the 5 Volt power supply from the Arduino. The following code is placed in the void setup() to initialize the transmitter.
 
 `  vw_set_ptt_inverted(true);`
 
 `  vw_setup(2000);`
 
-`  vw_set_rx_pin(recPin); //const in recPin = 7;`
+`  vw_set_tx_pin(transPin);`
 
-`  vw_rx_start();`
+`  analogReference(DEFAULT);`
 
+Once the setup is done, there are two main functions from the VirtualWire library that can be used to send out data. `vw_send(message, messageLength);` where message is an array of bytes and messageLength is the number of bytes being sent, and `vw_wait_tx()` is the functions that will wait until the message is transmitted.
+
+The receiver has four pins. From left to right they are "GND", two data pins in the middle, and "VCC". "GND" is wired to ground, "VCC" is connected to 5V, and one of the middle data pins goes to a digital pin of the Arduino. To begin receiving data, the following lines of code should be written in void setup().
+
+`  vw_set_ptt_inverted(true);`
+
+`  vw_setup(2000);`
+
+`  vw_set_rx_pin(recPin);`
+
+`  vw_rx_start(); //start receiving data`
+
+The function I chose to use from the VirtualWire library `vw_get_message(message, &messageLength)` where message and messageLength were initialized outside void loop(), returns a boolean value (true/false) and stores the received message in the byte array variable message.
+
+
+##### 2.
+The next step towards building my project was to create a circuit that tested the Digital Potentiometer. 
 how did I integrate the digiPot and speaker? then the digitPot circuit and the RF?
+
+## [Finished Product](https://drive.google.com/open?id=0B2oOLvbjrUlyZjlFTFZBcEFXVEdhb1dRbWRyaTN5QTZCdXFR)
+
+[Video](https://drive.google.com/open?id=0B2oOLvbjrUlyRUZldE80VjdNbVk)
 
 ## References
 
