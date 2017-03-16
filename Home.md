@@ -13,7 +13,7 @@ The other chip I discovered I would need was a Digital Potentiometer, which is a
 
 * 2 x 4.7k Ohm Resistors
 * 1 x 220 Ohm Resistor
-* 2 x Pushbuttons
+* 2 x Push buttons
 * 1 x 433 MHz RF Transmitter
 * 1 x 433 MHz RF Receiver
 * 1 x LED
@@ -23,9 +23,12 @@ The other chip I discovered I would need was a Digital Potentiometer, which is a
 
 ## Methodology
 
-where did I start?
+I separated my project into three stages.
+1. RF Communication
+2. Digital Potentiometer
+3. Integration of circuits from Stages 1 and 2.
 
-what libraries did I use for coding?
+In stage one, I created a simple circuit using the RF transmitter and receiver, two Arduinos, and an LED.
 
 how did I integrate the digiPot and speaker? then the digitPot circuit and the RF?
 
