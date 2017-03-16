@@ -26,12 +26,12 @@ The other chip I discovered I would need was a Digital Potentiometer, which is a
 
 ## Methodology
 
-I separated my project into three stages.
+I separated my project into three steps.
 1. RF Communication
 2. Digital Potentiometer
 3. Integration of circuits from Stages 1 and 2.
 
-##### 1.
+##### Step 1.
 In stage one, I created a simple circuit using the RF transmitter and receiver, two Arduinos, and an LED. To use the VirtualWire library you must download the library and follow [instructions](http://www.airspayce.com/mikem/arduino/VirtualWire.pdf). Then at the beginning of the code for both the transmitting Arduino and receiving Arduino, include the library `#include <VirtualWire.h> //for RF communication`.
 
 Pictured at the top of the page, is one RF transmitter (left) and one RF receiver (right). To set up the transmitter a wire from the pin labeled "DATA" must be connected to a digital pin on the Arduino, then the pin labeled "GND" is connected to ground and "VCC" gets connected to the 5 Volt power supply from the Arduino. The following code is placed in the void setup() to initialize the transmitter.
@@ -59,7 +59,7 @@ The receiver has four pins. From left to right they are "GND", two data pins in 
 The function I chose to use from the VirtualWire library `vw_get_message(message, &messageLength)` where message and messageLength were initialized outside void loop(), returns a boolean value (true/false) and stores the received message in the byte array variable message.
 
 
-##### 2.
+##### Step 2.
 The next step towards building my project was to create a circuit that tested the digital potentiometer. Page 12 of the AD8403's data sheet displays an image of the chip specifying each pin. To properly wire the chip all analog grounds need to be connected to the digital ground, the digital ground must be connected to a ground, Vdd to 5V, the clock to pin 13 on the Arduino, the SDI (Serial Data In) pin to pin 11 of the Arduino, and the CS (Chip Select) pin to a digital pin on the Arduino. Then, for this chip there were four separate channel or four variable resistors in other words. To use one of the channels connect the B port to ground, the A port to 5V, and the W or wiper port is the outputted resistance. For my test circuit I placed a 220 Ohm resistor and an LED in series with the W port. The digital potentiometer I used could be interfaced with the SPI library `#include <SPI.h>`.
 
 `  pinMode(potPin, OUTPUT);`
@@ -82,7 +82,7 @@ To send data to the digital potentiometer in void loop()...
 
 `}`
 
-##### 3.
+##### Step 3.
 In the final steps of building the project there were changes made to each of the circuits from stages one and two. In the transmitter circuit two push buttons were added; one was to increase the volume of the speaker and another to decrease it. The LED in the receiver/digital potentiometer circuit was replaced with a speaker, and a digital pin for the speaker was connected to port A of the digital potentiometer instead of 5V.
 
 ## [Finished Product](https://drive.google.com/open?id=0B2oOLvbjrUlyZjlFTFZBcEFXVEdhb1dRbWRyaTN5QTZCdXFR)
