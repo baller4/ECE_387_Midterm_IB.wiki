@@ -68,17 +68,7 @@ The next step towards building my project was to create a circuit that tested th
 
 To send data to the digital potentiometer in void loop()...
 
-`/* digitalPotWrite: sets the CS pin of the digital potentiometer high to send in data`
-
-` * the first value sent is a two bit address that specifies which channel of the DP to talk with,`
-
-` * and the following value is the "position" of the wiper that variates the resistence between`
-
-` * ports A and B of the specified channel`
-
-` * Borrowed from: https://www.arduino.cc/en/Tutorial/DigitalPotControl`
-
-` */`
+`/* digitalPotWrite: sets the CS pin of the digital potentiometer high to send in data * the first value sent is a two bit address that specifies which channel of the DP to talk with, * and the following value is the "position" of the wiper that variates the resistance between * ports A and B of the specified channel * Borrowed from: https://www.arduino.cc/en/Tutorial/DigitalPotControl */`
 
 `void digitalPotWrite(int address, int value) {`
 
@@ -98,6 +88,10 @@ In the final steps of building the project there were changes made to each of th
 ## [Finished Product](https://drive.google.com/open?id=0B2oOLvbjrUlyZjlFTFZBcEFXVEdhb1dRbWRyaTN5QTZCdXFR)
 
 [Video](https://drive.google.com/open?id=0B2oOLvbjrUlyRUZldE80VjdNbVk)
+
+[Receiver Code](https://github.com/baller4/ECE_387_Midterm_IB/blob/master/Rec.ino)
+
+[Transmitter Code](https://github.com/baller4/ECE_387_Midterm_IB/blob/master/transmitter.ino)
 
 ## References
 
