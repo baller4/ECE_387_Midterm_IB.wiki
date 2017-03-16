@@ -1,21 +1,38 @@
-Welcome to the ECE_387_Midterm_IB wiki!
+# ECE 387 Midterm Wiki
+By Ian Baker
 
-# Introduction
+## Introduction
 
-why I picked this project?
+For my Embedded Systems Design midterm project I decided to build a circuit that controls the volume of a speaker from a distance using Radio Frequency (RF) communication. The reason I wanted to make this project was because I think wireless speakers are great and I wanted to combine that with a feature of my upcoming group project (RF communication).
 
-which chip did i choose to interface with?
+A [RF Transmitter and Receiver](https://www.amazon.com/SMAKN%C2%AE-433Mhz-Transmitter-Receiver-Arduino/dp/B00M2CUALS) was the main chip I chose to interface with for this project. The 433 MHz transmitter and receiver I used for this project only allows for one way communication. Besides the fact that I will use RF communication in my group project, I chose to use these chips because of their low cost. A standard Bluetooth chip ranges from $10 to $30, while the RF transmitter and receiver I purchased was only $3.
 
-why I selected the components?
+The other chip I discovered I would need was a Digital Potentiometer, which is a variable resistor. In order to manipulate the volume of the speaker I would need a variable resistor like this, because of Ohm's Law V = i*R increasing/decreasing the value of resistance increases/decreases the voltage across the speaker. This chip was necessary since using a normal potentiometer requires being within reaching distance. The digital potentiometer that I used for this project could be interfaced via the Arduino SPI Library, and by transferring a value to the correct address in the chip the resistance would change.
 
-what else can these components do?
+## Parts List
 
-what other parts were necessary to complete this project? 
+* 2 x 4.7k Ohm Resistors
+* 1 x 220 Ohm Resistor
+* 2 x Pushbuttons
+* 1 x 433 MHz RF Transmitter
+* 1 x 433 MHz RF Receiver
+* 1 x LED
+* 1 x Speaker
+* 1 x Digital Potentiometer (AD8403 A10 was used)
+* 2 x Arduino Uno
 
-# Methodology
+## Methodology
 
 where did I start?
 
 what libraries did I use for coding?
 
 how did I integrate the digiPot and speaker? then the digitPot circuit and the RF?
+
+## References
+
+[Digital Potentiometer Data Sheet](http://www.analog.com/media/en/technical-documentation/data-sheets/AD8400_8402_8403.pdf)
+
+[VirtualWire Library](https://www.pjrc.com/teensy/td_libs_VirtualWire.html)
+
+[SPI Library](https://www.arduino.cc/en/reference/SPI)
